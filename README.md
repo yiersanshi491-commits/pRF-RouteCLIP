@@ -3,10 +3,14 @@
 Core research code for pRF-constrained visual cortical encoding with adaptive
 spatial readout, and the matched joint-pRF CaffeNet-fwRF search experiment.
 
-This repository is private during manuscript preparation. Its URL does not
-provide access to people who have not been granted access. The manuscript,
-reviewer comments, raw data, feature caches, fitted weights, and experimental
-output archives are not included in this source release.
+This repository contains the core implementation, dependency specifications,
+synthetic tests, and reproduction instructions. Obtain datasets and pretrained
+model weights separately from their original providers; data, feature caches,
+fitted weights, and experiment outputs are not bundled here.
+
+Start with [installation](#installation), then follow the
+[data layout](docs/DATA_LAYOUT.md) and
+[reproduction guide](docs/REPRODUCE.md).
 
 ## Method implemented here
 
@@ -30,10 +34,19 @@ https://pytorch.org/get-started/locally/ . The local validation environment uses
 PyTorch 2.5.1+cu121 and torchvision 0.20.1+cu121.
 
 ```bash
+git clone https://github.com/yiersanshi491-commits/pRF-RouteCLIP.git
+cd pRF-RouteCLIP
 python -m venv .venv
-# Activate the environment using the command appropriate for your shell.
+```
+
+Activate the environment with `source .venv/bin/activate` on Linux/macOS, or
+`.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Install PyTorch and
+torchvision in this environment using the official instructions above, then:
+
+```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+python reproduce_benchmark_v2_prf.py --help
 ```
 
 For ImageNet/DINOv2 comparisons, also install `requirements-external.txt`.
@@ -55,6 +68,20 @@ conditions. This repository does not redistribute them.
 See [data layout](docs/DATA_LAYOUT.md) before running an experiment and
 [reproduction commands](docs/REPRODUCE.md) for the ordered steps. Always pass
 explicit data and output paths. Keep those directories outside this checkout.
+
+## Running experiments
+
+The [reproduction guide](docs/REPRODUCE.md) gives commands in execution order:
+
+1. Audit the Algonauts/NSD input layout and prepare measured pRF information.
+2. Extract frozen CLIP features and fit PCA on the outer training rows only.
+3. Fit the Fixed, Adaptive, and Generic models and their controls.
+4. Run the separate CaffeNet or THINGS protocols with their required resources.
+5. Analyze completed predictions using the ROI, RSA, and routing entry points.
+
+Inspect each entry point with `--help` for its arguments. Compare models using
+the same participant, split, and feature settings. See the guide for output
+locations and for the distinction between diagnostic and full experiments.
 
 ## Code map
 
@@ -78,7 +105,7 @@ legacy fitting defaults are not substitutes for that protocol. The shared
 
 Upstream Clip2Brain ridge code and its MIT notice are retained; see
 [third-party notices](THIRD_PARTY_NOTICES.md). No new open-source license is
-assigned to the original project-specific work in this private release.
+assigned to the original project-specific work in this release.
 Data and pretrained models retain their respective terms.
 
 The packaged source is checked with isolated synthetic tests of train/held-out
