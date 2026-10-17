@@ -1,0 +1,17 @@
+# Install a matching torch/torchvision pair for your platform first.
+# Versions below match the local release-validation environment.
+git+https://github.com/openai/CLIP.git
+numpy==2.3.4
+scipy==1.16.3
+scikit-learn==1.7.2
+himalaya==0.4.6
+torchextractor==0.3.0
+joblib
+Pillow
+tqdm
+h5py==3.14.0
+pandas==2.3.3
+nibabel==5.4.2
+matplotlib
+opencv-python==4.13.0.92
+psutil==7.1.3
